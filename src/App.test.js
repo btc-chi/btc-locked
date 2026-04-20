@@ -13,6 +13,12 @@ test('renders timer with default 60-minute work duration', () => {
   expect(screen.getByText('60:00')).toBeInTheDocument();
 });
 
+test('renders work and rest mode tabs', () => {
+  render(<App />);
+  expect(screen.getByRole('button', { name: 'WORK' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'REST' })).toBeInTheDocument();
+});
+
 test('document title resets to LOCKED when idle', () => {
   render(<App />);
   expect(document.title).toBe('LOCKED');
