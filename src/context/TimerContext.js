@@ -299,6 +299,18 @@ export function TimerProvider({ children }) {
     return () => document.removeEventListener('keydown', handleKeyPress);
   }, [isRunning, isPaused, pauseTimer, resumeTimer, startTimer, resetTimer]);
   
+  // Live tab-title countdown
+  useEffect(() => {
+    if (isRunning) {
+      document.title = `${formatTime(timeLeft)} ▶ LOCKED`;
+    } else if (isPaused) {
+      document.title = `${formatTime(timeLeft)} ⏸ LOCKED`;
+    } else {
+      document.title = 'LOCKED';
+    }
+    return () => { document.title = 'LOCKED'; };
+  }, [timeLeft, isRunning, isPaused]);
+
   const value = {
     // State
     mode,
