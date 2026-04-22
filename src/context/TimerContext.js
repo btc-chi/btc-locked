@@ -260,10 +260,24 @@ export function TimerProvider({ children }) {
     const handleFullscreenChange = () => {
       setIsFullscreen(!!document.fullscreenElement);
     };
-    
+
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
   }, []);
+
+  // Live tab title countdown
+  useEffect(() => {
+    if (isRunning) {
+      document.title = `${formatTime(timeLeft)} · ${mode.toUpperCase()} | LOCKED`;
+    } else if (isPaused) {
+      document.title = `⏸ ${formatTime(timeLeft)} | LOCKED`;
+    } else {
+      document.title = 'LOCKED';
+    }
+    return () => {
+      document.title = 'LOCKED';
+    };
+  }, [timeLeft, isRunning, isPaused, mode]);
   
   // Keyboard shortcuts
   useEffect(() => {
