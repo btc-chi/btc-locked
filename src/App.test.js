@@ -1,8 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders timer display with default 60-minute work duration', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText('60:00')).toBeInTheDocument();
+});
+
+test('updates document title when timer is idle', () => {
+  render(<App />);
+  expect(document.title).toBe('LOCKED');
 });
