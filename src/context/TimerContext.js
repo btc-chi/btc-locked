@@ -270,7 +270,17 @@ export function TimerProvider({ children }) {
     const handleKeyPress = (e) => {
       // Only activate shortcuts when not editing
       if (e.target.tagName === 'INPUT') return;
-      
+
+      // When the success screen is showing, Space/Enter dismiss it instead of
+      // starting a phantom timer session behind the overlay.
+      if (showSuccess) {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          handleSuccessAction('continue');
+        }
+        return;
+      }
+
       switch (e.key.toLowerCase()) {
         case ' ':
           e.preventDefault();
@@ -294,10 +304,10 @@ export function TimerProvider({ children }) {
           break;
       }
     };
-    
+
     document.addEventListener('keydown', handleKeyPress);
     return () => document.removeEventListener('keydown', handleKeyPress);
-  }, [isRunning, isPaused, pauseTimer, resumeTimer, startTimer, resetTimer]);
+  }, [isRunning, isPaused, showSuccess, pauseTimer, resumeTimer, startTimer, resetTimer, handleSuccessAction]);
   
   const value = {
     // State
