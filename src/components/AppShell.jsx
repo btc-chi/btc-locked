@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useTimer } from '../context/TimerContext';
+import { useTheme } from '../context/ThemeContext';
 import TimerTabs from './TimerTabs';
 import TimerDisplay from './TimerDisplay';
 import HeatmapGrid from './HeatmapGrid';
@@ -10,7 +11,20 @@ import SuccessScreen from './SuccessScreen';
 
 export default function AppShell() {
   const { toggleFullscreen, isFullscreen, isRunning, isPaused, startTimer, pauseTimer, resumeTimer } = useTimer();
-  
+  const { toggleTheme } = useTheme();
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key.toLowerCase() === 't') {
+        e.preventDefault();
+        toggleTheme();
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [toggleTheme]);
+
   // Mobile tap handler for fullscreen
   const handleFullscreenTap = () => {
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || 'ontouchstart' in window;
